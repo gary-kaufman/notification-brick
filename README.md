@@ -55,8 +55,7 @@ Download **Arduino IDE 2.x** from arduino.cc.
 ---
 
 ## Pairing with your phone
-evice).
-4. Test it by playing music or a sound on the phone. The LED should turn **red**. Press the brick's button to return to green.
+Test it by playing music or a sound on the phone. The LED should turn **red**. Press the brick's button to return to green.
 
 ---
 
