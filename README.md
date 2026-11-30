@@ -13,7 +13,7 @@ The brick pairs with your Android phone over Bluetooth as a **headset-style audi
 | Red | The phone rang or pinged. Go check it. |
 | Button press | Clears the alert, back to green |
 
-**Typical use:** phone stays in a bag (in Do Not Disturb), brick sits on your desk and only lights up for the people and apps you've allowed through.
+**Typical use:** phone stays in a bag, brick sits on your desk and lights up for calls/texts/notifications.
 
 ---
 
@@ -63,12 +63,14 @@ Test it by playing music or a sound on the phone. The LED should turn **red**. P
 
 1. Power the brick over USB. The LED should turn **green** and the Serial Monitor (115200 baud) should print a ready line.
 2. On the phone, open **Settings → Connections (or Connected devices) → Bluetooth** and scan for new devices.
-3. Pair with the brick (it advertises as an audio d
-Music plays through the brick easily. Getting **ring and notification sounds** to play through a Bluetooth audio device depends on your phone's settings.
+3. Pair with the brick (it advertises as an audio device)
+4. Change the `Audio device type` to be `Headphones`.
+5. Your phone's audio should be on "ringer" not vibrate or silent because this device requires a sound to function.
 
-[FILL IN: the exact phone settings you changed so calls, text dings, and notifications route to the brick, for example the Samsung Bluetooth audio / call audio / media audio toggles and any sound or notification settings.]
+> I use a Mode on my Samsung called Work. When Work is turned on, it turns my volume for calls and notifications up and connects to Bluetooth device `Notif-Brick`. Work mode also turns off all but a few app notifications that I might need. This is how I automate the steps to use this device easily. Then I simply put my phone away, and if I get calls/texts I will see on the brick and know to take my phone out.
 
-If you keep the phone in **Do Not Disturb** like I do, add the people and apps you care about to the **allowed exceptions** list. The brick will only alert for what the phone lets through.
+> On my Samsung device, Do Not Disturb mode will automatically silence all calls/texts even if they're on the allowed list so the audio queue won't happen for the device. For this reason, I've opted to use the Work mode and have it set the volume up. Since my volume is running to the device which has no speaker, my calls/texts are still silent.
+
 
 ---
 
@@ -81,29 +83,7 @@ If you keep the phone in **Do Not Disturb** like I do, add the people and apps y
 
 ---
 
-## Troubleshooting
-
-| Problem | Things to try |
-|---------|---------------|
-| No serial port shows up | Try another USB cable (some are charge-only), install the USB serial driver for your OS, and try a different port. |
-| Upload fails | Set **Upload Speed** to 115200. |
-| Library not found (`BLEDevice.h`, etc.) | This project uses classic Bluetooth, not BLE. Make sure the ESP32-A2DP and AudioTools libraries are installed. |
-| Sketch compiles but brick doesn't show up in the phone's Bluetooth list | Confirm you're on an original ESP32 board (not S3). Set **Core Debug Level → Info** and check the Serial Monitor. A `Failed to initialize controller` message was seen on esp32 core 4.0.0. [FILL IN: what fixed it, e.g. a core version change or setting.] |
-| Music lights the LED, but rings and texts don't | See *Making calls, texts, and notifications reach the brick* above. |
-| LED stays red | Press the board's button to clear it. |
-
----
-
-## Ideas for extending it
-
-- Auto-clear the red LED after a timeout
-- Different colors for calls vs. other notifications (this needs call detection over HFP)
-- Brightness or blink patterns
-
----
-
 ## Notes and limitations
 
 - The brick only knows that **audio arrived**, not what caused it, so it can't distinguish between a text and an app ping.
-- If the phone is silenced, vibrate-only, or sound routing is off, the brick won't alert.
 - Only one Bluetooth audio device can usually play at a time, so connecting your real earbuds may take over.
